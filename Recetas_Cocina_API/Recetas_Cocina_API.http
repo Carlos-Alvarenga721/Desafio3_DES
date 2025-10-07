@@ -1,0 +1,6 @@
+@Recetas_Cocina_API_HostAddress = http://localhost:5115
+
+GET {{Recetas_Cocina_API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
