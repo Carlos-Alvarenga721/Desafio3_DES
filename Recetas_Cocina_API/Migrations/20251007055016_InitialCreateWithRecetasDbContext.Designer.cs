@@ -11,9 +11,9 @@ using Recetas_Cocina_API.Data;
 
 namespace Recetas_Cocina_API.Migrations
 {
-    [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251007045305_InitialCreate")]
-    partial class InitialCreate
+    [DbContext(typeof(RecetasDbContext))]
+    [Migration("20251007055016_InitialCreateWithRecetasDbContext")]
+    partial class InitialCreateWithRecetasDbContext
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

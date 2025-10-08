@@ -10,8 +10,8 @@ using Recetas_Cocina_API.Data;
 
 namespace Recetas_Cocina_API.Migrations
 {
-    [DbContext(typeof(ApplicationDbContext))]
-    partial class ApplicationDbContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(RecetasDbContext))]
+    partial class RecetasDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {

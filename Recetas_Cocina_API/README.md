@@ -7,9 +7,9 @@ Esta es una API REST desarrollada con .NET 9.0 para gestionar recetas de cocina,
 - ? CRUD completo para Recetas, Ingredientes y Pasos de Preparación
 - ? Entity Framework Core con SQL Server
 - ? Autenticación y autorización con ASP.NET Core Identity
-- ? Data seeding con 3 recetas de ejemplo
+- ? Data seeding modular con 3 recetas de ejemplo
 - ? Validaciones de modelo
-- ? Documentación OpenAPI/Swagger
+- ? Documentación con Swagger UI
 
 ## Estructura de la Base de Datos
 
@@ -106,7 +106,7 @@ La aplicación incluye 3 recetas pre-cargadas:
    dotnet run
    ```
 
-6. Navegar a `https://localhost:5001/swagger` para ver la documentación de la API
+6. Navegar a `https://localhost:{puerto}/swagger` para ver la documentación de la API
 
 ## Configuración de Base de Datos
 
@@ -139,20 +139,31 @@ La API utiliza ASP.NET Core Identity para la autenticación. Los usuarios deben r
 - Entity Framework Core 9.0
 - SQL Server
 - ASP.NET Core Identity
-- OpenAPI/Swagger
+- Swagger UI
 
 ## Estructura del Proyecto
 
 ```
 Recetas_Cocina_API/
 ??? Controllers/          # Controladores de la API
-??? Data/                # Contexto de base de datos
+??? Data/                # Contexto de base de datos (RecetasDbContext)
 ??? DTOs/                # Objetos de transferencia de datos
 ??? Models/              # Modelos de entidades
+??? Seeders/             # Data seeders organizados por entidad
 ??? Migrations/          # Migraciones de EF Core
 ??? Program.cs           # Configuración de la aplicación
 ??? appsettings.json     # Configuración de la aplicación
 ```
+
+## Data Seeding Modular
+
+Los datos de prueba están organizados en seeders separados:
+
+- `RecetasSeeder.cs` - Datos de las recetas
+- `IngredientesSeeder.cs` - Datos de los ingredientes
+- `PasosPreparacionSeeder.cs` - Datos de los pasos de preparación
+
+Esta estructura modular facilita el mantenimiento y la escalabilidad del proyecto.
 
 ## Próximas Mejoras
 

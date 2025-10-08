@@ -10,9 +10,9 @@ namespace Recetas_Cocina_API.Controllers
     [ApiController]
     public class RecetasController : ControllerBase
     {
-        private readonly ApplicationDbContext _context;
+        private readonly RecetasDbContext _context;
 
-        public RecetasController(ApplicationDbContext context)
+        public RecetasController(RecetasDbContext context)
         {
             _context = context;
         }
