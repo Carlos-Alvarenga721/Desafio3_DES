@@ -77,7 +77,7 @@ namespace Recetas_Cocina_API.Controllers
         }
 
         // GET: api/Ingredientes/ByReceta/5
-        [HttpGet("ByReceta/{recetaId}")]
+        [HttpGet("de-receta/{recetaId}")]
         public async Task<ActionResult<IEnumerable<IngredienteDto>>> GetIngredientesByReceta(int recetaId)
         {
             var ingredientes = await _context.Ingredientes
