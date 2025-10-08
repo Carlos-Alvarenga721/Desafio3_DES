@@ -17,11 +17,12 @@ namespace Recetas_Cocina_API.Controllers
             _context = context;
         }
 
-        // GET: api/PasosPreparacion
+        // GET: api/PasosPreparacion - CON relación anidada
         [HttpGet]
         public async Task<ActionResult<IEnumerable<PasoPreparacionDto>>> GetPasosPreparacion()
         {
             var pasos = await _context.PasosPreparacion
+                .Include(p => p.Receta)
                 .OrderBy(p => p.RecetaId)
                 .ThenBy(p => p.Orden)
                 .ToListAsync();
@@ -31,7 +32,14 @@ namespace Recetas_Cocina_API.Controllers
                 Id = p.Id,
                 Descripcion = p.Descripcion,
                 Orden = p.Orden,
-                RecetaId = p.RecetaId
+                RecetaId = p.RecetaId,
+                Receta = new RecetaSimpleDto
+                {
+                    Id = p.Receta.Id,
+                    Nombre = p.Receta.Nombre,
+                    Descripcion = p.Receta.Descripcion,
+                    TiempoEstimadoPreparacion = p.Receta.TiempoEstimadoPreparacion
+                }
             });
 
             return Ok(pasosDto);
@@ -41,7 +49,9 @@ namespace Recetas_Cocina_API.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<PasoPreparacionDto>> GetPasoPreparacion(int id)
         {
-            var paso = await _context.PasosPreparacion.FindAsync(id);
+            var paso = await _context.PasosPreparacion
+                .Include(p => p.Receta)
+                .FirstOrDefaultAsync(p => p.Id == id);
 
             if (paso == null)
             {
@@ -53,7 +63,14 @@ namespace Recetas_Cocina_API.Controllers
                 Id = paso.Id,
                 Descripcion = paso.Descripcion,
                 Orden = paso.Orden,
-                RecetaId = paso.RecetaId
+                RecetaId = paso.RecetaId,
+                Receta = new RecetaSimpleDto
+                {
+                    Id = paso.Receta.Id,
+                    Nombre = paso.Receta.Nombre,
+                    Descripcion = paso.Receta.Descripcion,
+                    TiempoEstimadoPreparacion = paso.Receta.TiempoEstimadoPreparacion
+                }
             };
 
             return Ok(pasoDto);
@@ -64,6 +81,7 @@ namespace Recetas_Cocina_API.Controllers
         public async Task<ActionResult<IEnumerable<PasoPreparacionDto>>> GetPasosByReceta(int recetaId)
         {
             var pasos = await _context.PasosPreparacion
+                .Include(p => p.Receta)
                 .Where(p => p.RecetaId == recetaId)
                 .OrderBy(p => p.Orden)
                 .ToListAsync();
@@ -73,7 +91,14 @@ namespace Recetas_Cocina_API.Controllers
                 Id = p.Id,
                 Descripcion = p.Descripcion,
                 Orden = p.Orden,
-                RecetaId = p.RecetaId
+                RecetaId = p.RecetaId,
+                Receta = new RecetaSimpleDto
+                {
+                    Id = p.Receta.Id,
+                    Nombre = p.Receta.Nombre,
+                    Descripcion = p.Receta.Descripcion,
+                    TiempoEstimadoPreparacion = p.Receta.TiempoEstimadoPreparacion
+                }
             });
 
             return Ok(pasosDto);
@@ -140,12 +165,24 @@ namespace Recetas_Cocina_API.Controllers
             _context.PasosPreparacion.Add(paso);
             await _context.SaveChangesAsync();
 
+            // Cargar la receta para el DTO de respuesta
+            await _context.Entry(paso)
+                .Reference(p => p.Receta)
+                .LoadAsync();
+
             var createdPasoDto = new PasoPreparacionDto
             {
                 Id = paso.Id,
                 Descripcion = paso.Descripcion,
                 Orden = paso.Orden,
-                RecetaId = paso.RecetaId
+                RecetaId = paso.RecetaId,
+                Receta = new RecetaSimpleDto
+                {
+                    Id = paso.Receta.Id,
+                    Nombre = paso.Receta.Nombre,
+                    Descripcion = paso.Receta.Descripcion,
+                    TiempoEstimadoPreparacion = paso.Receta.TiempoEstimadoPreparacion
+                }
             };
 
             return CreatedAtAction("GetPasoPreparacion", new { id = paso.Id }, createdPasoDto);

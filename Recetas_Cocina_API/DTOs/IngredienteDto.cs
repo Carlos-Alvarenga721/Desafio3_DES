@@ -18,6 +18,9 @@ namespace Recetas_Cocina_API.DTOs
         public string UnidadMedida { get; set; } = string.Empty;
 
         public int RecetaId { get; set; }
+        
+        // Relación anidada como en el ejemplo de vehículos
+        public RecetaSimpleDto? Receta { get; set; }
     }
 
     public class CreateIngredienteDto

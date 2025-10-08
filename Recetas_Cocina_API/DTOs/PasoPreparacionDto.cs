@@ -14,6 +14,9 @@ namespace Recetas_Cocina_API.DTOs
         public int Orden { get; set; }
 
         public int RecetaId { get; set; }
+        
+        // Relación anidada como en el ejemplo de vehículos
+        public RecetaSimpleDto? Receta { get; set; }
     }
 
     public class CreatePasoPreparacionDto
