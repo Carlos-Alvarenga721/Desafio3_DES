@@ -5,7 +5,7 @@ using Recetas_Cocina_API.Models.Seeds;
 
 namespace Recetas_Cocina_API.Data
 {
-    public class RecetasDbContext : IdentityDbContext
+    public class RecetasDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, int>
     {
         public RecetasDbContext(DbContextOptions<RecetasDbContext> options)
             : base(options)

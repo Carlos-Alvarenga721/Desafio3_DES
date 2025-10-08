@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Recetas_Cocina_API.Data;
@@ -19,6 +20,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/Ingredientes - CON relación anidada como en el ejemplo de Modelos
         [HttpGet]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<IngredienteDto>>> GetIngredientes()
         {
             var ingredientes = await _context.Ingredientes
@@ -46,6 +48,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/Ingredientes/5
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<ActionResult<IngredienteDto>> GetIngrediente(int id)
         {
             var ingrediente = await _context.Ingredientes
@@ -78,6 +81,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/Ingredientes/ByReceta/5
         [HttpGet("de-receta/{recetaId}")]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<IngredienteDto>>> GetIngredientesByReceta(int recetaId)
         {
             var ingredientes = await _context.Ingredientes
@@ -106,6 +110,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // PUT: api/Ingredientes/5
         [HttpPut("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> PutIngrediente(int id, UpdateIngredienteDto ingredienteDto)
         {
             var ingrediente = await _context.Ingredientes.FindAsync(id);
@@ -147,6 +152,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // POST: api/Ingredientes
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         public async Task<ActionResult<IngredienteDto>> PostIngrediente(CreateIngredienteDto ingredienteDto)
         {
             // Verificar que la receta existe
@@ -193,6 +199,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // DELETE: api/Ingredientes/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteIngrediente(int id)
         {
             var ingrediente = await _context.Ingredientes.FindAsync(id);

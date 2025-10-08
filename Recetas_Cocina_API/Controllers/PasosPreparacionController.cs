@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Recetas_Cocina_API.Data;
@@ -19,6 +20,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/PasosPreparacion - CON relación anidada
         [HttpGet]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<PasoPreparacionDto>>> GetPasosPreparacion()
         {
             var pasos = await _context.PasosPreparacion
@@ -47,6 +49,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/PasosPreparacion/5
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<ActionResult<PasoPreparacionDto>> GetPasoPreparacion(int id)
         {
             var paso = await _context.PasosPreparacion
@@ -78,6 +81,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/PasosPreparacion/ByReceta/5
         [HttpGet("de-receta/{recetaId}")]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<PasoPreparacionDto>>> GetPasosByReceta(int recetaId)
         {
             var pasos = await _context.PasosPreparacion
@@ -106,6 +110,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // PUT: api/PasosPreparacion/5
         [HttpPut("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> PutPasoPreparacion(int id, UpdatePasoPreparacionDto pasoDto)
         {
             var paso = await _context.PasosPreparacion.FindAsync(id);
@@ -146,6 +151,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // POST: api/PasosPreparacion
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         public async Task<ActionResult<PasoPreparacionDto>> PostPasoPreparacion(CreatePasoPreparacionDto pasoDto)
         {
             // Verificar que la receta existe
@@ -190,6 +196,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // DELETE: api/PasosPreparacion/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeletePasoPreparacion(int id)
         {
             var paso = await _context.PasosPreparacion.FindAsync(id);

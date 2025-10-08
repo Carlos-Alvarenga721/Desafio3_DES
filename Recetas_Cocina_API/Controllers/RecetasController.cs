@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Recetas_Cocina_API.Data;
@@ -19,6 +20,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/Recetas - SIMPLE como el ejemplo de Marcas
         [HttpGet]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<RecetaSimpleDto>>> GetRecetas()
         {
             var recetas = await _context.Recetas.ToListAsync();
@@ -36,6 +38,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // GET: api/Recetas/5 - DETALLADO con relaciones como el ejemplo de Vehículos
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<ActionResult<RecetaDetalleDto>> GetReceta(int id)
         {
             var receta = await _context.Recetas
@@ -78,6 +81,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // PUT: api/Recetas/5
         [HttpPut("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> PutReceta(int id, UpdateRecetaDto recetaDto)
         {
             var receta = await _context.Recetas.FindAsync(id);
@@ -111,6 +115,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // POST: api/Recetas
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         public async Task<ActionResult<RecetaSimpleDto>> PostReceta(CreateRecetaDto recetaDto)
         {
             var receta = new Receta
@@ -136,6 +141,7 @@ namespace Recetas_Cocina_API.Controllers
 
         // DELETE: api/Recetas/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteReceta(int id)
         {
             var receta = await _context.Recetas.FindAsync(id);
